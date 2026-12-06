@@ -398,60 +398,6 @@ Pod IPs are reachable but not stable. The next chapter adds the stable layer on 
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-6-the-network-model-and-cni).
-
-**1. Which of these is one of the Kubernetes network model's rules?**
-
-- A. Pods reach each other through NAT on each node
-- B. Each container gets its own IP
-- C. Pods can only reach Pods on the same node
-- D. Pods can reach all other Pods, on any node, without NAT
-
-**2. Who actually implements the Kubernetes network model?**
-
-- A. kube-proxy
-- B. The CNI plugin
-- C. The scheduler
-- D. etcd
-
-**3. In kind, what is 10.244.0.0/16 by default?**
-
-- A. The Service CIDR
-- B. The node network
-- C. The DNS range
-- D. The Pod CIDR, split into per-node blocks
-
-**4. When does the container runtime call the CNI plugin with ADD?**
-
-- A. When a Pod's sandbox is created on a node
-- B. When a node joins
-- C. When a Service is created
-- D. When kubectl apply runs
-
-**5. What is a veth pair?**
-
-- A. Two Pods sharing an IP
-- B. A pair of nodes
-- C. A virtual cable: what enters one end comes out the other
-- D. A VXLAN tunnel
-
-**6. Traffic goes between two Pods on the same node. Where does it travel?**
-
-- A. Out to the physical network and back
-- B. Through the API server
-- C. Through a VXLAN tunnel
-- D. Only inside the host: Pod veth, host routing table, other Pod's veth
-
-**7. What does an overlay CNI do with packets between nodes?**
-
-- A. Rewrites the Pod IPs to node IPs
-- B. Encapsulates them, usually in VXLAN or Geneve, inside UDP between node IPs
-- C. Sends them through the control plane
-- D. Drops them unless a policy allows them
-
-**8. What is a cost of overlay networking compared with direct routing?**
-
-- A. It needs BGP on the physical network
-- B. Pods lose their IPs
-- C. Header overhead, which needs a slightly smaller MTU inside Pods
-- D. It only works in the cloud
+```quiz
+{"questions": [{"q": "Which of these is one of the Kubernetes network model's rules?", "options": ["Pods reach each other through NAT on each node", "Each container gets its own IP", "Pods can only reach Pods on the same node", "Pods can reach all other Pods, on any node, without NAT"], "answer": 3, "explanation": "The receiver sees the sender's real Pod IP. Containers in a Pod share one IP."}, {"q": "Who actually implements the Kubernetes network model?", "options": ["kube-proxy", "The CNI plugin", "The scheduler", "etcd"], "answer": 1, "explanation": "Kubernetes defines the contract; CNI plugins such as kindnet, Calico or Cilium fulfil it."}, {"q": "In kind, what is 10.244.0.0/16 by default?", "options": ["The Service CIDR", "The node network", "The DNS range", "The Pod CIDR, split into per-node blocks"], "answer": 3, "explanation": "Each node hands out Pod IPs from its own block; 10.96.0.0/16 is kind's Service CIDR."}, {"q": "When does the container runtime call the CNI plugin with ADD?", "options": ["When a Pod's sandbox is created on a node", "When a node joins", "When a Service is created", "When kubectl apply runs"], "answer": 0, "explanation": "The plugin then creates the Pod's eth0, assigns an IP through IPAM, and installs routes."}, {"q": "What is a veth pair?", "options": ["Two Pods sharing an IP", "A pair of nodes", "A virtual cable: what enters one end comes out the other", "A VXLAN tunnel"], "answer": 2, "explanation": "One end becomes eth0 in the Pod; the other stays in the node's root namespace."}, {"q": "Traffic goes between two Pods on the same node. Where does it travel?", "options": ["Out to the physical network and back", "Through the API server", "Through a VXLAN tunnel", "Only inside the host: Pod veth, host routing table, other Pod's veth"], "answer": 3, "explanation": "Same-node traffic never leaves the host."}, {"q": "What does an overlay CNI do with packets between nodes?", "options": ["Rewrites the Pod IPs to node IPs", "Encapsulates them, usually in VXLAN or Geneve, inside UDP between node IPs", "Sends them through the control plane", "Drops them unless a policy allows them"], "answer": 1, "explanation": "The physical network only sees node IPs; the inner packet keeps its Pod addresses."}, {"q": "What is a cost of overlay networking compared with direct routing?", "options": ["It needs BGP on the physical network", "Pods lose their IPs", "Header overhead, which needs a slightly smaller MTU inside Pods", "It only works in the cloud"], "answer": 2, "explanation": "Overlays run anywhere but add encapsulation headers; routed designs are leaner but need the network to cooperate."}]}
+```

@@ -360,60 +360,6 @@ The final chapter brings everything together into the practices that keep worklo
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-11-configuration-and-storage).
-
-**1. A ConfigMap value is consumed as an environment variable, and the ConfigMap changes. When does the container see the new value?**
-
-- A. Only when the Pod is replaced
-- B. Immediately
-- C. Within a minute
-- D. Never
-
-**2. What is a common pattern to make config changes roll out like code changes?**
-
-- A. Restart the nodes
-- B. Use hostPath volumes
-- C. Put a hash of the configuration in a Pod template annotation, so a change triggers a rolling update
-- D. Edit the files inside running containers
-
-**3. How are the values in a Kubernetes Secret stored in the object?**
-
-- A. AES-encrypted
-- B. Hashed with SHA-256
-- C. Signed but readable
-- D. Base64-encoded, which anyone can reverse
-
-**4. Which of these actually protects Secrets?**
-
-- A. Base64 encoding
-- B. Encryption at rest in etcd plus tight RBAC
-- C. Putting them in a ConfigMap
-- D. Committing them to a private Git repository
-
-**5. Which volume type is deleted when its Pod is removed but survives container restarts?**
-
-- A. hostPath
-- B. persistentVolumeClaim
-- C. emptyDir
-- D. secret
-
-**6. What is a PersistentVolumeClaim?**
-
-- A. A namespaced request for storage: size, access mode and optionally a StorageClass
-- B. A piece of real storage
-- C. A storage provisioner
-- D. A backup of a volume
-
-**7. Which access mode does cloud block storage almost always support?**
-
-- A. ReadWriteOnce
-- B. ReadWriteMany
-- C. ReadOnlyMany
-- D. ReadWriteAll
-
-**8. A StorageClass has reclaimPolicy: Delete. What happens when its PVC is deleted?**
-
-- A. The volume is kept for recovery
-- B. The volume is archived
-- C. The dynamically created volume, and its data, is destroyed
-- D. Nothing until the namespace is deleted
+```quiz
+{"questions": [{"q": "A ConfigMap value is consumed as an environment variable, and the ConfigMap changes. When does the container see the new value?", "options": ["Only when the Pod is replaced", "Immediately", "Within a minute", "Never"], "answer": 0, "explanation": "Environment variables are read once, at container start. Mounted files are refreshed in place (except with subPath)."}, {"q": "What is a common pattern to make config changes roll out like code changes?", "options": ["Restart the nodes", "Use hostPath volumes", "Put a hash of the configuration in a Pod template annotation, so a change triggers a rolling update", "Edit the files inside running containers"], "answer": 2, "explanation": "Changing the template starts a normal, gradual, reversible rollout."}, {"q": "How are the values in a Kubernetes Secret stored in the object?", "options": ["AES-encrypted", "Hashed with SHA-256", "Signed but readable", "Base64-encoded, which anyone can reverse"], "answer": 3, "explanation": "Real protection comes from encryption at rest, tight RBAC and external secret managers."}, {"q": "Which of these actually protects Secrets?", "options": ["Base64 encoding", "Encryption at rest in etcd plus tight RBAC", "Putting them in a ConfigMap", "Committing them to a private Git repository"], "answer": 1, "explanation": "Anyone who can get Secrets, or create Pods that mount them, can read them; grant both sparingly."}, {"q": "Which volume type is deleted when its Pod is removed but survives container restarts?", "options": ["hostPath", "persistentVolumeClaim", "emptyDir", "secret"], "answer": 2, "explanation": "emptyDir is scratch space for the life of the Pod, shareable by its containers."}, {"q": "What is a PersistentVolumeClaim?", "options": ["A namespaced request for storage: size, access mode and optionally a StorageClass", "A piece of real storage", "A storage provisioner", "A backup of a volume"], "answer": 0, "explanation": "The control plane binds each claim to a matching PersistentVolume, often created on demand by a StorageClass."}, {"q": "Which access mode does cloud block storage almost always support?", "options": ["ReadWriteOnce", "ReadWriteMany", "ReadOnlyMany", "ReadWriteAll"], "answer": 0, "explanation": "ReadWriteOnce: read-write from one node at a time. RWX needs shared storage such as NFS or CephFS."}, {"q": "A StorageClass has reclaimPolicy: Delete. What happens when its PVC is deleted?", "options": ["The volume is kept for recovery", "The volume is archived", "The dynamically created volume, and its data, is destroyed", "Nothing until the namespace is deleted"], "answer": 2, "explanation": "Use Retain for anything you cannot afford to lose by accident."}]}
+```

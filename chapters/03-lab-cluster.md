@@ -358,60 +358,6 @@ With a cluster in hand, the next chapter looks closely at the unit everything el
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-3-a-lab-cluster-with-kind).
-
-**1. How does kind run Kubernetes nodes?**
-
-- A. As Docker containers, each running a full node inside
-- B. As virtual machines
-- C. As processes directly on the host
-- D. In a public cloud
-
-**2. Why does the book use a cluster with one control plane node and two workers?**
-
-- A. kind cannot create single-node clusters
-- B. Two workers are required for etcd
-- C. A single-node cluster hides interesting parts, such as traffic crossing between nodes
-- D. kubectl needs at least three nodes
-
-**3. What is a kubeconfig context?**
-
-- A. A namespace
-- B. A YAML manifest
-- C. A node label
-- D. A named combination of a cluster, a user and a default namespace
-
-**4. Which command should become a habit before running anything destructive?**
-
-- A. kubectl get pods
-- B. kubectl config current-context
-- C. kind get clusters
-- D. docker ps
-
-**5. Which top-level manifest field do you never write yourself?**
-
-- A. apiVersion
-- B. metadata
-- C. status
-- D. spec
-
-**6. Which apiVersion does a Deployment use?**
-
-- A. apps/v1
-- B. v1
-- C. core/v1
-- D. deployments/v1
-
-**7. How do you make a locally built image available to a kind cluster?**
-
-- A. kind load docker-image IMAGE --name lab
-- B. docker push it to localhost
-- C. Mount the Docker socket into each Pod
-- D. Nothing: kind nodes use the host's image store
-
-**8. Why avoid the latest tag for local images in kind?**
-
-- A. latest images are larger
-- B. kind deletes latest images
-- C. Kubernetes treats latest as always pull, and the pull fails because the image is in no registry
-- D. latest is reserved for official images
+```quiz
+{"questions": [{"q": "How does kind run Kubernetes nodes?", "options": ["As Docker containers, each running a full node inside", "As virtual machines", "As processes directly on the host", "In a public cloud"], "answer": 0, "explanation": "Each node is a container running containerd and the kubelet; Pods run as containers inside those node containers."}, {"q": "Why does the book use a cluster with one control plane node and two workers?", "options": ["kind cannot create single-node clusters", "Two workers are required for etcd", "A single-node cluster hides interesting parts, such as traffic crossing between nodes", "kubectl needs at least three nodes"], "answer": 2, "explanation": "With several nodes you can see scheduling across nodes and traffic between them."}, {"q": "What is a kubeconfig context?", "options": ["A namespace", "A YAML manifest", "A node label", "A named combination of a cluster, a user and a default namespace"], "answer": 3, "explanation": "You switch clusters by switching contexts."}, {"q": "Which command should become a habit before running anything destructive?", "options": ["kubectl get pods", "kubectl config current-context", "kind get clusters", "docker ps"], "answer": 1, "explanation": "Running a command against the wrong cluster is a common and painful mistake."}, {"q": "Which top-level manifest field do you never write yourself?", "options": ["apiVersion", "metadata", "status", "spec"], "answer": 2, "explanation": "The responsible controller fills in status; you write apiVersion, kind, metadata and spec."}, {"q": "Which apiVersion does a Deployment use?", "options": ["apps/v1", "v1", "core/v1", "deployments/v1"], "answer": 0, "explanation": "Core objects use v1; others carry a group, such as apps/v1 for Deployments."}, {"q": "How do you make a locally built image available to a kind cluster?", "options": ["kind load docker-image IMAGE --name lab", "docker push it to localhost", "Mount the Docker socket into each Pod", "Nothing: kind nodes use the host's image store"], "answer": 0, "explanation": "The kind nodes run their own containerd and cannot see your Docker image store."}, {"q": "Why avoid the latest tag for local images in kind?", "options": ["latest images are larger", "kind deletes latest images", "Kubernetes treats latest as always pull, and the pull fails because the image is in no registry", "latest is reserved for official images"], "answer": 2, "explanation": "With latest, the default pull policy is Always, so the node tries a registry and fails."}]}
+```

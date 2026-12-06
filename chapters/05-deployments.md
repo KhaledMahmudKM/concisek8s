@@ -434,60 +434,6 @@ Your Pods are now running and self-healing. Part III answers the next question: 
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-5-deployments-and-other-controllers).
-
-**1. What does a Deployment manage directly?**
-
-- A. ReplicaSets
-- B. Containers
-- C. Pods
-- D. Nodes
-
-**2. Why does a Deployment use ReplicaSets instead of managing Pods itself?**
-
-- A. ReplicaSets are faster
-- B. ReplicaSets store the images
-- C. To move between Pod templates safely, it runs an old and a new ReplicaSet during a rollout
-- D. Pods cannot be created without them
-
-**3. What do maxSurge and maxUnavailable control?**
-
-- A. The number of nodes
-- B. How far above and below the desired Pod count a rolling update may go
-- C. Image pull retries
-- D. The HorizontalPodAutoscaler limits
-
-**4. Which settings give the most conservative rolling update, where capacity never drops?**
-
-- A. maxSurge 0, maxUnavailable 1
-- B. maxSurge 25%, maxUnavailable 25%
-- C. strategy Recreate
-- D. maxSurge 1, maxUnavailable 0
-
-**5. Why do readiness probes matter for rollouts?**
-
-- A. They speed up image pulls
-- B. Old Pods are removed only when new Pods report Ready; without a probe, a broken version can roll out completely
-- C. They restart crashed containers
-- D. They set CPU limits
-
-**6. How does kubectl rollout undo work?**
-
-- A. It rebuilds the old image
-- B. It restores etcd from backup
-- C. It edits your YAML file
-- D. It scales a kept, old ReplicaSet back up
-
-**7. Which controller gives replicas stable names like db-0 and their own persistent storage?**
-
-- A. StatefulSet
-- B. Deployment
-- C. DaemonSet
-- D. Job
-
-**8. Which controller runs exactly one Pod on every node, such as a log collector?**
-
-- A. StatefulSet
-- B. CronJob
-- C. DaemonSet
-- D. ReplicaSet
+```quiz
+{"questions": [{"q": "What does a Deployment manage directly?", "options": ["ReplicaSets", "Containers", "Pods", "Nodes"], "answer": 0, "explanation": "A Deployment manages ReplicaSets, and each ReplicaSet keeps N identical Pods running."}, {"q": "Why does a Deployment use ReplicaSets instead of managing Pods itself?", "options": ["ReplicaSets are faster", "ReplicaSets store the images", "To move between Pod templates safely, it runs an old and a new ReplicaSet during a rollout", "Pods cannot be created without them"], "answer": 2, "explanation": "A ReplicaSet only keeps N copies of one template; the Deployment orchestrates the move from one to another."}, {"q": "What do maxSurge and maxUnavailable control?", "options": ["The number of nodes", "How far above and below the desired Pod count a rolling update may go", "Image pull retries", "The HorizontalPodAutoscaler limits"], "answer": 1, "explanation": "They pace the rollout; both default to 25%."}, {"q": "Which settings give the most conservative rolling update, where capacity never drops?", "options": ["maxSurge 0, maxUnavailable 1", "maxSurge 25%, maxUnavailable 25%", "strategy Recreate", "maxSurge 1, maxUnavailable 0"], "answer": 3, "explanation": "Never remove a Pod before its replacement is Ready, at the cost of one extra Pod's resources."}, {"q": "Why do readiness probes matter for rollouts?", "options": ["They speed up image pulls", "Old Pods are removed only when new Pods report Ready; without a probe, a broken version can roll out completely", "They restart crashed containers", "They set CPU limits"], "answer": 1, "explanation": "Without a readiness probe, Ready just means the container started."}, {"q": "How does kubectl rollout undo work?", "options": ["It rebuilds the old image", "It restores etcd from backup", "It edits your YAML file", "It scales a kept, old ReplicaSet back up"], "answer": 3, "explanation": "Old ReplicaSets are kept at zero replicas. Undo changes the live object, not your file, so revert the file too."}, {"q": "Which controller gives replicas stable names like db-0 and their own persistent storage?", "options": ["StatefulSet", "Deployment", "DaemonSet", "Job"], "answer": 0, "explanation": "StatefulSets provide stable names, per-replica PVCs, ordered operations and stable DNS names."}, {"q": "Which controller runs exactly one Pod on every node, such as a log collector?", "options": ["StatefulSet", "CronJob", "DaemonSet", "ReplicaSet"], "answer": 2, "explanation": "A DaemonSet adds a Pod automatically when a node joins; kube-proxy and CNI agents use them."}]}
+```

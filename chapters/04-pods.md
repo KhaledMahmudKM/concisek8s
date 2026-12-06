@@ -319,60 +319,6 @@ The next chapter introduces the controllers that create and replace Pods for you
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-4-pods).
-
-**1. What do the containers in one Pod share?**
-
-- A. Nothing: each has its own IP and filesystem
-- B. One network namespace (one IP, localhost) and any declared volumes
-- C. Only a node
-- D. A container image
-
-**2. Two containers in the same Pod both try to listen on port 8080. What happens?**
-
-- A. Both work, on different IPs
-- B. Kubernetes renumbers one of them
-- C. They conflict: they share one network namespace
-- D. The second becomes a sidecar
-
-**3. What is the job of the pause container?**
-
-- A. Holding the Pod's network namespace open so the real containers can join it
-- B. Pausing a Pod during updates
-- C. Throttling CPU
-- D. Running init tasks
-
-**4. A Pod's node dies. What happens to the Pod?**
-
-- A. It is gone; a controller creates a new Pod with a new name and IP
-- B. It is restarted on another node with the same name and IP
-- C. It waits until the node returns
-- D. It moves to the control plane
-
-**5. What does containerPort in a Pod manifest do?**
-
-- A. Opens a firewall port
-- B. Publishes the port on the node
-- C. Documents and names the port; the container is reachable on any port it listens on
-- D. Limits the container to that port
-
-**6. A Pod shows CrashLoopBackOff. What is the best next step?**
-
-- A. Delete the node
-- B. kubectl logs --previous to see the output of the crashed attempt
-- C. Increase replicas
-- D. Change the restartPolicy to Never
-
-**7. How do controllers and Services find their Pods?**
-
-- A. By Pod name
-- B. By Pod IP
-- C. By node
-- D. With label selectors
-
-**8. How does Kubernetes model a native sidecar container?**
-
-- A. As a second Pod
-- B. As an init container with restartPolicy: Always
-- C. As a DaemonSet
-- D. As an annotation
+```quiz
+{"questions": [{"q": "What do the containers in one Pod share?", "options": ["Nothing: each has its own IP and filesystem", "One network namespace (one IP, localhost) and any declared volumes", "Only a node", "A container image"], "answer": 1, "explanation": "Containers in a Pod share an IP and reach each other on localhost; they can also share declared volumes."}, {"q": "Two containers in the same Pod both try to listen on port 8080. What happens?", "options": ["Both work, on different IPs", "Kubernetes renumbers one of them", "They conflict: they share one network namespace", "The second becomes a sidecar"], "answer": 2, "explanation": "One network namespace means one set of ports."}, {"q": "What is the job of the pause container?", "options": ["Holding the Pod's network namespace open so the real containers can join it", "Pausing a Pod during updates", "Throttling CPU", "Running init tasks"], "answer": 0, "explanation": "The kubelet creates it first; the app containers then join its namespace."}, {"q": "A Pod's node dies. What happens to the Pod?", "options": ["It is gone; a controller creates a new Pod with a new name and IP", "It is restarted on another node with the same name and IP", "It waits until the node returns", "It moves to the control plane"], "answer": 0, "explanation": "Pods are disposable. Nothing should depend on a Pod's name or IP; Services provide stable addresses."}, {"q": "What does containerPort in a Pod manifest do?", "options": ["Opens a firewall port", "Publishes the port on the node", "Documents and names the port; the container is reachable on any port it listens on", "Limits the container to that port"], "answer": 2, "explanation": "It is documentation for people and tools, not access control."}, {"q": "A Pod shows CrashLoopBackOff. What is the best next step?", "options": ["Delete the node", "kubectl logs --previous to see the output of the crashed attempt", "Increase replicas", "Change the restartPolicy to Never"], "answer": 1, "explanation": "CrashLoopBackOff is a symptom: the container keeps crashing and the kubelet backs off restarts. The crashed run's logs show why."}, {"q": "How do controllers and Services find their Pods?", "options": ["By Pod name", "By Pod IP", "By node", "With label selectors"], "answer": 3, "explanation": "Labels and selectors loosely couple everything in Kubernetes."}, {"q": "How does Kubernetes model a native sidecar container?", "options": ["As a second Pod", "As an init container with restartPolicy: Always", "As a DaemonSet", "As an annotation"], "answer": 1, "explanation": "That guarantees it starts before the app and keeps running for the Pod's whole life."}]}
+```

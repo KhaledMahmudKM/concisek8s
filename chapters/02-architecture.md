@@ -288,60 +288,6 @@ Next, you will build a cluster of your own and run these commands for real.
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-2-architecture-and-the-control-loop).
-
-**1. Which component is the only one that reads and writes etcd?**
-
-- A. The scheduler
-- B. The kubelet
-- C. The controller manager
-- D. The kube-apiserver
-
-**2. Why do production clusters run three or five etcd members?**
-
-- A. To spread the load of writes
-- B. Raft consensus tolerates the loss of a minority of members
-- C. Each namespace needs its own member
-- D. kubectl needs one per user
-
-**3. What does the kube-scheduler do with a new Pod?**
-
-- A. Starts its containers
-- B. Creates its ReplicaSet
-- C. Assigns its IP address
-- D. Filters and scores nodes, then binds the Pod to the best node through the API server
-
-**4. What lets Kubernetes components react to changes without polling?**
-
-- A. Watches: long-lived connections that stream object changes
-- B. Cron jobs
-- C. SSH sessions
-- D. Webhooks to each node
-
-**5. In every Kubernetes object, what is the status?**
-
-- A. The desired state you wrote
-- B. The object's version number
-- C. What the responsible controller last observed
-- D. The namespace it lives in
-
-**6. What does level-triggered mean for a controller?**
-
-- A. It reacts only to events at the moment they happen
-- B. It processes objects in priority levels
-- C. It only runs at fixed intervals
-- D. It reacts to the difference between desired and current state whenever it notices, so missed events cannot leave it wrong
-
-**7. After kubectl apply creates a Deployment, how does the scheduler learn about the new Pods?**
-
-- A. The Deployment controller calls the scheduler directly
-- B. It watches the API server and sees Pods with no node assigned
-- C. kubectl sends them to it
-- D. The kubelet forwards them
-
-**8. Which namespace holds cluster components such as CoreDNS and kube-proxy?**
-
-- A. default
-- B. kube-public
-- C. kube-system
-- D. kube-node-lease
+```quiz
+{"questions": [{"q": "Which component is the only one that reads and writes etcd?", "options": ["The scheduler", "The kubelet", "The controller manager", "The kube-apiserver"], "answer": 3, "explanation": "Everything talks to the API server, and only the API server touches etcd: the hub-and-spoke shape."}, {"q": "Why do production clusters run three or five etcd members?", "options": ["To spread the load of writes", "Raft consensus tolerates the loss of a minority of members", "Each namespace needs its own member", "kubectl needs one per user"], "answer": 1, "explanation": "With Raft, a majority must agree; three members survive one failure, five survive two."}, {"q": "What does the kube-scheduler do with a new Pod?", "options": ["Starts its containers", "Creates its ReplicaSet", "Assigns its IP address", "Filters and scores nodes, then binds the Pod to the best node through the API server"], "answer": 3, "explanation": "The scheduler only decides placement and writes it back; the kubelet starts the containers."}, {"q": "What lets Kubernetes components react to changes without polling?", "options": ["Watches: long-lived connections that stream object changes", "Cron jobs", "SSH sessions", "Webhooks to each node"], "answer": 0, "explanation": "Components watch the API server and receive a stream of changes, which makes the system reactive."}, {"q": "In every Kubernetes object, what is the status?", "options": ["The desired state you wrote", "The object's version number", "What the responsible controller last observed", "The namespace it lives in"], "answer": 2, "explanation": "spec is what you asked for; status is what the controller observed. Controllers drive status toward spec."}, {"q": "What does level-triggered mean for a controller?", "options": ["It reacts only to events at the moment they happen", "It processes objects in priority levels", "It only runs at fixed intervals", "It reacts to the difference between desired and current state whenever it notices, so missed events cannot leave it wrong"], "answer": 3, "explanation": "A controller acts on 'two Pods exist, three should', not on the one-time event 'a Pod died'."}, {"q": "After kubectl apply creates a Deployment, how does the scheduler learn about the new Pods?", "options": ["The Deployment controller calls the scheduler directly", "It watches the API server and sees Pods with no node assigned", "kubectl sends them to it", "The kubelet forwards them"], "answer": 1, "explanation": "No component calls another; each watches the API server for the objects it cares about."}, {"q": "Which namespace holds cluster components such as CoreDNS and kube-proxy?", "options": ["default", "kube-public", "kube-system", "kube-node-lease"], "answer": 2, "explanation": "kube-system holds the cluster's own components; default holds your objects if you name no namespace."}]}
+```

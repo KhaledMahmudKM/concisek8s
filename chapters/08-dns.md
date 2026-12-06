@@ -357,60 +357,6 @@ Everything so far has been inside the cluster. The next chapter brings traffic i
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-8-cluster-dns-and-service-discovery).
-
-**1. Which DNS server provides cluster DNS?**
-
-- A. BIND, on each node
-- B. CoreDNS, running as a Deployment in kube-system
-- C. The kube-apiserver
-- D. kube-proxy
-
-**2. How does a Pod's DNS query reach CoreDNS?**
-
-- A. Directly to a CoreDNS Pod IP hard-coded in resolv.conf
-- B. Through the API server
-- C. To the kube-dns Service address, then DNATed by kube-proxy rules to a CoreDNS Pod
-- D. Through the node's systemd-resolved
-
-**3. What is the full DNS name of Service web in namespace shop?**
-
-- A. web.shop.svc.cluster.local
-- B. web.shop.cluster.local
-- C. web.svc.shop.cluster.local
-- D. shop.web.svc.cluster.local
-
-**4. Why does a Pod in namespace shop reach Service web by the short name web?**
-
-- A. The search list in resolv.conf expands it to web.shop.svc.cluster.local
-- B. web is a reserved name
-- C. CoreDNS guesses the namespace
-- D. Services are global
-
-**5. Do namespaces isolate DNS?**
-
-- A. Yes: Pods can only resolve Services in their own namespace
-- B. Only in production clusters
-- C. No: any Pod can resolve any Service name; isolation is a job for NetworkPolicies
-- D. Only for headless Services
-
-**6. What does ndots:5 cause for a lookup of api.github.com?**
-
-- A. It fails
-- B. Several queries with cluster search suffixes fail before the name is tried as written
-- C. It skips the search list
-- D. It is answered from the node cache
-
-**7. What does a headless Service (clusterIP: None) return in DNS?**
-
-- A. The ClusterIP
-- B. A CNAME
-- C. Nothing
-- D. One A record per ready Pod
-
-**8. Which dnsPolicy is the default?**
-
-- A. Default
-- B. ClusterFirst
-- C. None
-- D. ClusterFirstWithHostNet
+```quiz
+{"questions": [{"q": "Which DNS server provides cluster DNS?", "options": ["BIND, on each node", "CoreDNS, running as a Deployment in kube-system", "The kube-apiserver", "kube-proxy"], "answer": 1, "explanation": "CoreDNS sits behind a Service still called kube-dns, at 10.96.0.10 in a kind cluster."}, {"q": "How does a Pod's DNS query reach CoreDNS?", "options": ["Directly to a CoreDNS Pod IP hard-coded in resolv.conf", "Through the API server", "To the kube-dns Service address, then DNATed by kube-proxy rules to a CoreDNS Pod", "Through the node's systemd-resolved"], "answer": 2, "explanation": "It follows the ordinary Service path from Chapter 7."}, {"q": "What is the full DNS name of Service web in namespace shop?", "options": ["web.shop.svc.cluster.local", "web.shop.cluster.local", "web.svc.shop.cluster.local", "shop.web.svc.cluster.local"], "answer": 0, "explanation": "The pattern is service.namespace.svc.cluster.local."}, {"q": "Why does a Pod in namespace shop reach Service web by the short name web?", "options": ["The search list in resolv.conf expands it to web.shop.svc.cluster.local", "web is a reserved name", "CoreDNS guesses the namespace", "Services are global"], "answer": 0, "explanation": "The first search domain is the Pod's own namespace."}, {"q": "Do namespaces isolate DNS?", "options": ["Yes: Pods can only resolve Services in their own namespace", "Only in production clusters", "No: any Pod can resolve any Service name; isolation is a job for NetworkPolicies", "Only for headless Services"], "answer": 2, "explanation": "web.payments resolves from any namespace."}, {"q": "What does ndots:5 cause for a lookup of api.github.com?", "options": ["It fails", "Several queries with cluster search suffixes fail before the name is tried as written", "It skips the search list", "It is answered from the node cache"], "answer": 1, "explanation": "Names with fewer than five dots are tried with each search domain first, multiplying DNS load."}, {"q": "What does a headless Service (clusterIP: None) return in DNS?", "options": ["The ClusterIP", "A CNAME", "Nothing", "One A record per ready Pod"], "answer": 3, "explanation": "With no virtual IP, kube-proxy ignores it; StatefulSet Pods also get stable names like db-0.db.shop.svc.cluster.local."}, {"q": "Which dnsPolicy is the default?", "options": ["Default", "ClusterFirst", "None", "ClusterFirstWithHostNet"], "answer": 1, "explanation": "The naming is unfortunate: Default inherits the node's resolver and is not the default."}]}
+```

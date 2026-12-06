@@ -391,60 +391,6 @@ Traffic can now reach your Pods from inside and outside the cluster. The last ne
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-9-ingress-and-the-gateway-api).
-
-**1. What does a Layer 7 entry point such as Ingress add over a LoadBalancer Service?**
-
-- A. Routing by host and path, shared TLS and one address for many Services
-- B. More IP addresses
-- C. Faster TCP
-- D. Pod autoscaling
-
-**2. What does an Ingress object do on its own?**
-
-- A. Routes traffic directly
-- B. Creates a cloud load balancer
-- C. Nothing: an installed Ingress controller must watch it and configure itself
-- D. Issues TLS certificates
-
-**3. Why did Ingress manifests rarely work across controllers?**
-
-- A. They used different apiVersions
-- B. Features beyond host and path were bolted on with controller-specific annotations
-- C. Controllers could not share Services
-- D. Each controller needed its own namespace
-
-**4. What is the current status of the Ingress API?**
-
-- A. Removed from Kubernetes
-- B. Replaced by Services
-- C. In beta
-- D. Supported and stable, but frozen: no new features
-
-**5. In the Gateway API, which resource does the cluster operator own: listeners, host names and TLS certificates?**
-
-- A. GatewayClass
-- B. Gateway
-- C. HTTPRoute
-- D. ReferenceGrant
-
-**6. How does an HTTPRoute attach to a Gateway?**
-
-- A. Through labels
-- B. Through annotations
-- C. Through the GatewayClass
-- D. Through parentRefs
-
-**7. How does the Gateway API express a 90/10 canary split?**
-
-- A. With weighted backendRefs, an ordinary typed field
-- B. With a controller-specific annotation
-- C. With two Services
-- D. With a NetworkPolicy
-
-**8. What must exist before an HTTPRoute can send traffic to a Service in another namespace?**
-
-- A. A NetworkPolicy
-- B. A second Gateway
-- C. A ReferenceGrant in the target namespace
-- D. A ClusterRole
+```quiz
+{"questions": [{"q": "What does a Layer 7 entry point such as Ingress add over a LoadBalancer Service?", "options": ["Routing by host and path, shared TLS and one address for many Services", "More IP addresses", "Faster TCP", "Pod autoscaling"], "answer": 0, "explanation": "A LoadBalancer works at Layer 4: an IP and a port."}, {"q": "What does an Ingress object do on its own?", "options": ["Routes traffic directly", "Creates a cloud load balancer", "Nothing: an installed Ingress controller must watch it and configure itself", "Issues TLS certificates"], "answer": 2, "explanation": "Kubernetes ships no Ingress implementation."}, {"q": "Why did Ingress manifests rarely work across controllers?", "options": ["They used different apiVersions", "Features beyond host and path were bolted on with controller-specific annotations", "Controllers could not share Services", "Each controller needed its own namespace"], "answer": 1, "explanation": "Header matching, traffic splitting, timeouts and rewrites were all annotations."}, {"q": "What is the current status of the Ingress API?", "options": ["Removed from Kubernetes", "Replaced by Services", "In beta", "Supported and stable, but frozen: no new features"], "answer": 3, "explanation": "And the community Ingress NGINX controller was retired in March 2026."}, {"q": "In the Gateway API, which resource does the cluster operator own: listeners, host names and TLS certificates?", "options": ["GatewayClass", "Gateway", "HTTPRoute", "ReferenceGrant"], "answer": 1, "explanation": "GatewayClass belongs to the implementation provider; Routes belong to application teams."}, {"q": "How does an HTTPRoute attach to a Gateway?", "options": ["Through labels", "Through annotations", "Through the GatewayClass", "Through parentRefs"], "answer": 3, "explanation": "The Gateway decides which routes it accepts."}, {"q": "How does the Gateway API express a 90/10 canary split?", "options": ["With weighted backendRefs, an ordinary typed field", "With a controller-specific annotation", "With two Services", "With a NetworkPolicy"], "answer": 0, "explanation": "Weights are portable fields; moving them to 50/50 and then 0/100 completes a canary release."}, {"q": "What must exist before an HTTPRoute can send traffic to a Service in another namespace?", "options": ["A NetworkPolicy", "A second Gateway", "A ReferenceGrant in the target namespace", "A ClusterRole"], "answer": 2, "explanation": "It prevents one team from routing traffic into another team's Services without consent."}]}
+```

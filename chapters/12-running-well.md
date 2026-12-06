@@ -521,60 +521,6 @@ That completes the tour. The Appendix collects the kubectl commands from every c
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-12-running-workloads-well).
-
-**1. Which field does the scheduler use to decide whether a Pod fits on a node?**
-
-- A. Limits
-- B. Requests
-- C. Labels only
-- D. The image size
-
-**2. A container exceeds its memory limit. What happens?**
-
-- A. It is throttled
-- B. It is moved to another node
-- C. The kernel kills it (OOMKilled, exit code 137) and it is restarted
-- D. Nothing; limits are advisory
-
-**3. Why do many teams set CPU requests but no CPU limit?**
-
-- A. CPU throttling causes hard-to-diagnose latency spikes; without a limit, containers can use idle CPU
-- B. CPU limits are not supported
-- C. Requests already cap CPU
-- D. Limits break autoscaling
-
-**4. A readiness probe fails. What happens?**
-
-- A. The Pod is removed from Service endpoints but not restarted
-- B. The container is restarted
-- C. The Pod is deleted
-- D. The node is drained
-
-**5. Why must a liveness probe never depend on a database?**
-
-- A. Databases are slow to answer
-- B. Liveness probes cannot open network connections
-- C. A brief database blip would make the kubelet restart every Pod at once
-- D. It would break readiness
-
-**6. What does the HorizontalPodAutoscaler measure CPU utilization against?**
-
-- A. Limits
-- B. Requests
-- C. Node capacity
-- D. The previous hour's average
-
-**7. Which statement about RBAC is true?**
-
-- A. It supports explicit deny rules
-- B. Roles always apply cluster-wide
-- C. ServiceAccounts cannot be bound to Roles
-- D. It is purely additive: anything not granted is refused
-
-**8. How do you debug a running Pod whose minimal image has no shell?**
-
-- A. kubectl exec into it
-- B. Attach an ephemeral container with kubectl debug, sharing its namespaces
-- C. SSH into the Pod
-- D. Rebuild the image with a shell
+```quiz
+{"questions": [{"q": "Which field does the scheduler use to decide whether a Pod fits on a node?", "options": ["Limits", "Requests", "Labels only", "The image size"], "answer": 1, "explanation": "A node fits a Pod only if existing requests plus the new requests stay within its allocatable capacity."}, {"q": "A container exceeds its memory limit. What happens?", "options": ["It is throttled", "It is moved to another node", "The kernel kills it (OOMKilled, exit code 137) and it is restarted", "Nothing; limits are advisory"], "answer": 2, "explanation": "Exceeding the CPU limit only throttles; exceeding the memory limit kills."}, {"q": "Why do many teams set CPU requests but no CPU limit?", "options": ["CPU throttling causes hard-to-diagnose latency spikes; without a limit, containers can use idle CPU", "CPU limits are not supported", "Requests already cap CPU", "Limits break autoscaling"], "answer": 0, "explanation": "A memory limit is still recommended, because running out of memory is abrupt."}, {"q": "A readiness probe fails. What happens?", "options": ["The Pod is removed from Service endpoints but not restarted", "The container is restarted", "The Pod is deleted", "The node is drained"], "answer": 0, "explanation": "Liveness failures restart the container; readiness failures only take the Pod out of traffic."}, {"q": "Why must a liveness probe never depend on a database?", "options": ["Databases are slow to answer", "Liveness probes cannot open network connections", "A brief database blip would make the kubelet restart every Pod at once", "It would break readiness"], "answer": 2, "explanation": "Keep liveness about the process itself; check dependencies in readiness, if anywhere."}, {"q": "What does the HorizontalPodAutoscaler measure CPU utilization against?", "options": ["Limits", "Requests", "Node capacity", "The previous hour's average"], "answer": 1, "explanation": "Another reason to always set requests; the metrics come from metrics-server."}, {"q": "Which statement about RBAC is true?", "options": ["It supports explicit deny rules", "Roles always apply cluster-wide", "ServiceAccounts cannot be bound to Roles", "It is purely additive: anything not granted is refused"], "answer": 3, "explanation": "Roles and ClusterRoles grant verbs on resources; bindings grant them to users, groups or ServiceAccounts."}, {"q": "How do you debug a running Pod whose minimal image has no shell?", "options": ["kubectl exec into it", "Attach an ephemeral container with kubectl debug, sharing its namespaces", "SSH into the Pod", "Rebuild the image with a shell"], "answer": 1, "explanation": "The ephemeral container brings the tools and joins the Pod's namespaces."}]}
+```

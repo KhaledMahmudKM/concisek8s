@@ -458,60 +458,6 @@ Services give you stable IPs, but nobody wants to hard-code IPs. The next chapte
 
 ## Check your understanding
 
-Choose the best answer for each question, then check your answers in [Answers to Chapter Questions](answers.md#chapter-7-services-and-kube-proxy).
-
-**1. What does a Service give a set of Pods?**
-
-- A. One stable virtual IP (the ClusterIP) and port, with load spread across matching Pods
-- B. Persistent storage
-- C. A fixed node
-- D. A container image
-
-**2. Which object lists the IPs and ports of the Pods behind a Service?**
-
-- A. The Service itself
-- B. The ReplicaSet
-- C. EndpointSlices
-- D. The Ingress
-
-**3. Which machine owns a Service's ClusterIP?**
-
-- A. The control plane node
-- B. The node running the first backend Pod
-- C. The CoreDNS Pod
-- D. None: it exists only as a match in rules kube-proxy installs on every node
-
-**4. What does a kube-proxy rule do to a packet sent to a ClusterIP?**
-
-- A. Encrypts it
-- B. DNAT: rewrites the destination to one backend Pod's IP and target port
-- C. Drops it unless a policy allows it
-- D. Forwards it to the API server
-
-**5. Why can a gRPC client stick to one backend Pod behind a ClusterIP Service?**
-
-- A. gRPC does not support Services
-- B. Services only use one Pod at a time
-- C. Balancing is per connection, and gRPC keeps one long-lived connection
-- D. kube-proxy pins clients by IP
-
-**6. Which kube-proxy mode is recommended for new clusters, with roughly constant-time lookups?**
-
-- A. nftables
-- B. iptables
-- C. IPVS
-- D. userspace
-
-**7. What does a NodePort Service add to a ClusterIP Service?**
-
-- A. The same port, from 30000 to 32767, opened on every node
-- B. An external cloud load balancer
-- C. A DNS CNAME
-- D. A headless DNS record
-
-**8. What is the trade-off of externalTrafficPolicy: Local?**
-
-- A. It encrypts traffic but is slower
-- B. It forwards to any node but hides the client IP
-- C. It preserves the client IP, but load is only as even as Pod placement
-- D. It disables health checks
+```quiz
+{"questions": [{"q": "What does a Service give a set of Pods?", "options": ["One stable virtual IP (the ClusterIP) and port, with load spread across matching Pods", "Persistent storage", "A fixed node", "A container image"], "answer": 0, "explanation": "Pods come and go; the Service's ClusterIP and port stay put."}, {"q": "Which object lists the IPs and ports of the Pods behind a Service?", "options": ["The Service itself", "The ReplicaSet", "EndpointSlices", "The Ingress"], "answer": 2, "explanation": "The EndpointSlice controller writes them; a Pod is marked ready only when its readiness probe passes."}, {"q": "Which machine owns a Service's ClusterIP?", "options": ["The control plane node", "The node running the first backend Pod", "The CoreDNS Pod", "None: it exists only as a match in rules kube-proxy installs on every node"], "answer": 3, "explanation": "No interface has the ClusterIP and nothing answers ARP for it; packets to it are DNATed by netfilter rules."}, {"q": "What does a kube-proxy rule do to a packet sent to a ClusterIP?", "options": ["Encrypts it", "DNAT: rewrites the destination to one backend Pod's IP and target port", "Drops it unless a policy allows it", "Forwards it to the API server"], "answer": 1, "explanation": "From then on it is ordinary Pod-to-Pod traffic; conntrack reverses the translation for replies."}, {"q": "Why can a gRPC client stick to one backend Pod behind a ClusterIP Service?", "options": ["gRPC does not support Services", "Services only use one Pod at a time", "Balancing is per connection, and gRPC keeps one long-lived connection", "kube-proxy pins clients by IP"], "answer": 2, "explanation": "The endpoint is chosen when a connection starts. Balancing per request needs an L7 proxy or a service mesh."}, {"q": "Which kube-proxy mode is recommended for new clusters, with roughly constant-time lookups?", "options": ["nftables", "iptables", "IPVS", "userspace"], "answer": 0, "explanation": "nftables uses verdict maps and incremental updates; iptables remains the default for compatibility, and IPVS is being phased out."}, {"q": "What does a NodePort Service add to a ClusterIP Service?", "options": ["The same port, from 30000 to 32767, opened on every node", "An external cloud load balancer", "A DNS CNAME", "A headless DNS record"], "answer": 0, "explanation": "Traffic to any node's IP on that port reaches the Service. LoadBalancer builds on top of NodePort."}, {"q": "What is the trade-off of externalTrafficPolicy: Local?", "options": ["It encrypts traffic but is slower", "It forwards to any node but hides the client IP", "It preserves the client IP, but load is only as even as Pod placement", "It disables health checks"], "answer": 2, "explanation": "With Cluster (the default), nodes forward to Pods elsewhere and SNAT the source, hiding the client IP."}]}
+```
